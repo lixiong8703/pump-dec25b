@@ -1,6 +1,10 @@
 // Entry point: wires the vendored make.fun replay shim to the rotation
 // strategy in strategy.ts. All decisions live there; this file only owns
 // the protocol handshake so the strategy stays unit-testable and pure.
+// The strategy runs on the final window's 6-hour clock (guardrail pacing,
+// entry cutoff and active window-end close are all in strategy.ts), and
+// sizes for beating cash rather than for maximum exposure: the prize bar
+// is net PnL above zero inside the top five, not the largest position.
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { PumpRotation } from './strategy.ts';
